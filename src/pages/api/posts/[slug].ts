@@ -12,8 +12,7 @@ export const GET: APIRoute = async (context) => {
 	if (!SLUG_RE.test(slug)) return json({ error: 'Slug inválido.' }, 400);
 
 	try {
-		const file =
-			(await getFile(`${CONTENT_DIR}/${slug}.md`)) ?? (await getFile(`${CONTENT_DIR}/${slug}.mdx`));
+		const file = (await getFile(`${CONTENT_DIR}/${slug}.md`)) ?? (await getFile(`${CONTENT_DIR}/${slug}.mdx`));
 		if (!file) return json({ error: 'Post não encontrado.' }, 404);
 
 		const { frontmatter, body } = parseMarkdown(file.content);

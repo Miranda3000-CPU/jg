@@ -35,8 +35,9 @@ export async function listPostFiles(): Promise<RepoFile[]> {
 	const data: unknown = await res.json();
 	if (!Array.isArray(data)) return [];
 	return data
-		.filter((f): f is { name: string; path: string; sha: string } =>
-			typeof f === 'object' && f !== null && /\.(md|mdx)$/.test(String((f as { name?: string }).name)),
+		.filter(
+			(f): f is { name: string; path: string; sha: string } =>
+				typeof f === 'object' && f !== null && /\.(md|mdx)$/.test(String((f as { name?: string }).name)),
 		)
 		.map((f) => ({ name: f.name, path: f.path, sha: f.sha }));
 }
