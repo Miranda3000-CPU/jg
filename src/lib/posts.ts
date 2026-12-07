@@ -1,8 +1,4 @@
-export const AUTHORS = [
-	'Jeiel Miranda',
-	'Giovanna Miranda',
-	'Jeiel Miranda & Giovanna Miranda',
-] as const;
+export const AUTHORS = ['Jeiel Miranda', 'Giovanna Miranda', 'Jeiel Miranda & Giovanna Miranda'] as const;
 
 export type Author = (typeof AUTHORS)[number];
 
@@ -56,10 +52,7 @@ export function parseMarkdown(raw: string): { frontmatter: Record<string, string
 		const kv = line.match(/^([A-Za-z][A-Za-z0-9_]*):\s*(.*)$/);
 		if (!kv) continue;
 		let value = kv[2].trim();
-		if (
-			(value.startsWith("'") && value.endsWith("'")) ||
-			(value.startsWith('"') && value.endsWith('"'))
-		) {
+		if ((value.startsWith("'") && value.endsWith("'")) || (value.startsWith('"') && value.endsWith('"'))) {
 			value = value.slice(1, -1);
 		}
 		frontmatter[kv[1]] = value;

@@ -2,20 +2,65 @@ const BASE = 'https://concursosnobrasil.com';
 
 export const UFS = [
 	'nacional',
-	'ac', 'al', 'am', 'ap', 'ba', 'ce', 'df', 'es', 'go', 'ma', 'mg', 'ms', 'mt',
-	'pa', 'pb', 'pe', 'pi', 'pr', 'rj', 'rn', 'ro', 'rr', 'rs', 'sc', 'se', 'sp', 'to',
+	'ac',
+	'al',
+	'am',
+	'ap',
+	'ba',
+	'ce',
+	'df',
+	'es',
+	'go',
+	'ma',
+	'mg',
+	'ms',
+	'mt',
+	'pa',
+	'pb',
+	'pe',
+	'pi',
+	'pr',
+	'rj',
+	'rn',
+	'ro',
+	'rr',
+	'rs',
+	'sc',
+	'se',
+	'sp',
+	'to',
 ] as const;
 
 export type Uf = (typeof UFS)[number];
 
 export const UF_NAMES: Record<string, string> = {
 	nacional: 'Nacional',
-	ac: 'Acre', al: 'Alagoas', am: 'Amazonas', ap: 'Amapá', ba: 'Bahia',
-	ce: 'Ceará', df: 'Distrito Federal', es: 'Espírito Santo', go: 'Goiás',
-	ma: 'Maranhão', mg: 'Minas Gerais', ms: 'Mato Grosso do Sul', mt: 'Mato Grosso',
-	pa: 'Pará', pb: 'Paraíba', pe: 'Pernambuco', pi: 'Piauí', pr: 'Paraná',
-	rj: 'Rio de Janeiro', rn: 'Rio Grande do Norte', ro: 'Rondônia', rr: 'Roraima',
-	rs: 'Rio Grande do Sul', sc: 'Santa Catarina', se: 'Sergipe', sp: 'São Paulo',
+	ac: 'Acre',
+	al: 'Alagoas',
+	am: 'Amazonas',
+	ap: 'Amapá',
+	ba: 'Bahia',
+	ce: 'Ceará',
+	df: 'Distrito Federal',
+	es: 'Espírito Santo',
+	go: 'Goiás',
+	ma: 'Maranhão',
+	mg: 'Minas Gerais',
+	ms: 'Mato Grosso do Sul',
+	mt: 'Mato Grosso',
+	pa: 'Pará',
+	pb: 'Paraíba',
+	pe: 'Pernambuco',
+	pi: 'Piauí',
+	pr: 'Paraná',
+	rj: 'Rio de Janeiro',
+	rn: 'Rio Grande do Norte',
+	ro: 'Rondônia',
+	rr: 'Roraima',
+	rs: 'Rio Grande do Sul',
+	sc: 'Santa Catarina',
+	se: 'Sergipe',
+	sp: 'São Paulo',
 	to: 'Tocantins',
 };
 
@@ -54,7 +99,9 @@ function decodeEntities(text: string): string {
 }
 
 function stripTags(html: string): string {
-	return decodeEntities(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+	return decodeEntities(html.replace(/<[^>]*>/g, ''))
+		.replace(/\s+/g, ' ')
+		.trim();
 }
 
 function firstMatch(html: string, re: RegExp): string | null {
@@ -62,8 +109,7 @@ function firstMatch(html: string, re: RegExp): string | null {
 	return m ? stripTags(m[1]) : null;
 }
 
-const ROW_RE =
-	/<tr[^>]*>\s*<td[^>]*>\s*<a\s+([^>]+)>([\s\S]*?)<\/a>\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/g;
+const ROW_RE = /<tr[^>]*>\s*<td[^>]*>\s*<a\s+([^>]+)>([\s\S]*?)<\/a>\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/g;
 
 function parseRows(sectionHtml: string): Concurso[] {
 	const concursos: Concurso[] = [];
@@ -88,8 +134,7 @@ function parseRows(sectionHtml: string): Concurso[] {
 async function fetchHtml(url: string): Promise<string> {
 	const res = await fetch(url, {
 		headers: {
-			'User-Agent':
-				'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+			'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
 			Accept: 'text/html,application/xhtml+xml',
 		},
 		signal: AbortSignal.timeout(20_000),

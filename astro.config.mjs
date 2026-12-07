@@ -13,7 +13,7 @@ export default defineConfig({
 	prefetch: true,
 	adapter: vercel(),
 	integrations: [
-		mdx(), 
+		mdx(),
 		sitemap(),
 		AstroPWA({
 			registerType: 'autoUpdate',
@@ -36,6 +36,6 @@ export default defineConfig({
 				globIgnores: ['**/admin/**'],
 				navigateFallbackDenylist: [/^\/admin/],
 			},
-		})
+		}),
 	],
 });

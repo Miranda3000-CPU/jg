@@ -5,7 +5,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import Analytics from '@vercel/analytics/astro'
+import Analytics from '@vercel/analytics/astro';
 
 type Props = CollectionEntry<'blog'>['data'] & { readingMode?: 'formal' | 'editorial' };
 
@@ -23,7 +23,10 @@ const image = heroImage
 		<BaseHead {title} {description} {image} />
 		<style>
 			main {
-				width:100%;max-width:100%;margin-inline:auto;padding:clamp(1rem,3vw,2.5rem) 1rem;
+				width: 100%;
+				max-width: 100%;
+				margin-inline: auto;
+				padding: clamp(1rem, 3vw, 2.5rem) 1rem;
 			}
 			.hero-image {
 				width: 100%;
@@ -38,7 +41,13 @@ const image = heroImage
 				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width:min(100%,70ch);max-width:100%;margin-inline:auto;padding:1.5rem clamp(0rem,2vw,1rem);text-align:left;hyphens:auto;text-wrap:pretty;
+				width: min(100%, 70ch);
+				max-width: 100%;
+				margin-inline: auto;
+				padding: 1.5rem clamp(0rem, 2vw, 1rem);
+				text-align: left;
+				hyphens: auto;
+				text-wrap: pretty;
 				color: var(--color-fg-default);
 				font-size: 1.0625rem;
 				line-height: 1.75;
@@ -150,30 +159,33 @@ const image = heroImage
 				padding: 0.75em 1em;
 				margin: 1.5em auto;
 				max-width: 720px;
-				border:1px solid #315267;
+				border: 1px solid #315267;
 				border-radius: 12px;
-				background:linear-gradient(135deg,#142b35 0%,#172b3b 100%);
+				background: linear-gradient(135deg, #142b35 0%, #172b3b 100%);
 				font-size: 0.875em;
-				color:#e5edf5;
+				color: #e5edf5;
 			}
-			.pix-card svg {flex-shrink:0;color:#6ee7b7;}
+			.pix-card svg {
+				flex-shrink: 0;
+				color: #6ee7b7;
+			}
 			.pix-card .pix-label {
 				font-weight: 600;
 				font-size: 0.8em;
 				text-transform: uppercase;
 				letter-spacing: 0.05em;
-				color:#6ee7b7;
+				color: #6ee7b7;
 			}
 			.pix-card .pix-key {
 				font-family: monospace;
 				word-break: break-all;
-				color:#d1fae5;
+				color: #d1fae5;
 			}
 			.pix-card a {
 				margin-left: auto;
 				padding: 0.4em 1em;
 				border-radius: 999px;
-				background:#087f5b;
+				background: #087f5b;
 				color: white;
 				text-decoration: none;
 				font-size: 0.875em;
@@ -182,40 +194,139 @@ const image = heroImage
 				flex-shrink: 0;
 			}
 			.pix-card a:hover {
-				background:#059669;
+				background: #059669;
 			}
-		
+
 			@media (max-width: 720px) {
-				main {width:100%;max-width:100%;padding:1rem 1rem 2rem;}
-				.prose {width:min(100%,70ch);max-width:70ch;margin-inline:auto;padding:1rem 0;font-size:1rem;line-height:1.8;text-align:left;}
-				.title {text-align:left;padding:.75rem 0 1rem;}
-				.title h1 { font-size: clamp(1.75rem, 7vw, 2.25rem); line-height: 1.2; }
-				.hero-image { margin-inline: -12px; width: calc(100% + 24px); }
-				.hero-image img { width: 100%; border-radius: 0; }
-				.pix-card {align-items:center;flex-wrap:wrap;padding:1rem;gap:.75rem;}
-				.pix-card a {margin-left:auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:.55rem 1.2rem;}
-				.pix-card > div {min-width:0;flex:1 1 160px;}
-				.pix-card .pix-key {overflow-wrap:anywhere;}
-				.share-button { width: 100%; justify-content: center; min-height: 44px; }
+				main {
+					width: 100%;
+					max-width: 100%;
+					padding: 1rem 1rem 2rem;
+				}
+				.prose {
+					width: min(100%, 70ch);
+					max-width: 70ch;
+					margin-inline: auto;
+					padding: 1rem 0;
+					font-size: 1rem;
+					line-height: 1.8;
+					text-align: left;
+				}
+				.title {
+					text-align: left;
+					padding: 0.75rem 0 1rem;
+				}
+				.title h1 {
+					font-size: clamp(1.75rem, 7vw, 2.25rem);
+					line-height: 1.2;
+				}
+				.hero-image {
+					margin-inline: -12px;
+					width: calc(100% + 24px);
+				}
+				.hero-image img {
+					width: 100%;
+					border-radius: 0;
+				}
+				.pix-card {
+					align-items: center;
+					flex-wrap: wrap;
+					padding: 1rem;
+					gap: 0.75rem;
+				}
+				.pix-card a {
+					margin-left: auto;
+					min-height: 44px;
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					padding: 0.55rem 1.2rem;
+				}
+				.pix-card > div {
+					min-width: 0;
+					flex: 1 1 160px;
+				}
+				.pix-card .pix-key {
+					overflow-wrap: anywhere;
+				}
+				.share-button {
+					width: 100%;
+					justify-content: center;
+					min-height: 44px;
+				}
 			}
-			.prose :global(ul), .prose :global(ol) {padding-left:1.5rem;margin:0 0 1.25em;}
-			.prose :global(li) {padding-left:.2rem;margin:.4em 0;}
-			.prose :global(blockquote) {margin:1.5em 0;padding:1rem 1.25rem;border-left:3px solid #3b82f6;background:#14233a;border-radius:0 10px 10px 0;}
-			.prose-formal :global(p) {text-align:justify;text-indent:1.25cm;hyphens:auto;}
-			.prose-formal :global(p:first-of-type) {margin-top:0;}
-			.prose-formal :global(blockquote), .prose-formal :global(li) {text-align:left;}
-			.prose :global(p) { margin: 0 0 1.25em; line-height: inherit; }
-			.prose :global(h2) { margin: 1.8em 0 .65em; }
-			.prose :global(h3) { margin: 1.4em 0 .5em; }
-			.prose :global(li) { margin-block: .35em; }
-			.prose :global(img) { max-width: 100%; height: auto; }
-:global(html[data-theme="light"]) .prose{color:var(--site-text)}
-:global(html[data-theme="light"]) .prose :global(blockquote){background:#eff6ff;color:#334155;border-left-color:#2563eb}
-:global(html[data-theme="light"]) .pix-card{background:linear-gradient(135deg,#ecfdf5 0%,#f0fdf4 100%);border-color:#a7f3d0;color:#14532d}
-:global(html[data-theme="light"]) .pix-card .pix-label,:global(html[data-theme="light"]) .pix-card .pix-key{color:#166534}
-:global(html[data-theme="light"]) .pix-card a{background:#15803d;color:#fff}
-:global(html[data-theme="light"]) .share-button{background:#fff;color:#1e293b;border-color:#cbd5e1}
-</style>
+			.prose :global(ul),
+			.prose :global(ol) {
+				padding-left: 1.5rem;
+				margin: 0 0 1.25em;
+			}
+			.prose :global(li) {
+				padding-left: 0.2rem;
+				margin: 0.4em 0;
+			}
+			.prose :global(blockquote) {
+				margin: 1.5em 0;
+				padding: 1rem 1.25rem;
+				border-left: 3px solid #3b82f6;
+				background: #14233a;
+				border-radius: 0 10px 10px 0;
+			}
+			.prose-formal :global(p) {
+				text-align: justify;
+				text-indent: 1.25cm;
+				hyphens: auto;
+			}
+			.prose-formal :global(p:first-of-type) {
+				margin-top: 0;
+			}
+			.prose-formal :global(blockquote),
+			.prose-formal :global(li) {
+				text-align: left;
+			}
+			.prose :global(p) {
+				margin: 0 0 1.25em;
+				line-height: inherit;
+			}
+			.prose :global(h2) {
+				margin: 1.8em 0 0.65em;
+			}
+			.prose :global(h3) {
+				margin: 1.4em 0 0.5em;
+			}
+			.prose :global(li) {
+				margin-block: 0.35em;
+			}
+			.prose :global(img) {
+				max-width: 100%;
+				height: auto;
+			}
+			:global(html[data-theme='light']) .prose {
+				color: var(--site-text);
+			}
+			:global(html[data-theme='light']) .prose :global(blockquote) {
+				background: #eff6ff;
+				color: #334155;
+				border-left-color: #2563eb;
+			}
+			:global(html[data-theme='light']) .pix-card {
+				background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+				border-color: #a7f3d0;
+				color: #14532d;
+			}
+			:global(html[data-theme='light']) .pix-card .pix-label,
+			:global(html[data-theme='light']) .pix-card .pix-key {
+				color: #166534;
+			}
+			:global(html[data-theme='light']) .pix-card a {
+				background: #15803d;
+				color: #fff;
+			}
+			:global(html[data-theme='light']) .share-button {
+				background: #fff;
+				color: #1e293b;
+				border-color: #cbd5e1;
+			}
+		</style>
 		<Analytics />
 	</head>
 
@@ -224,19 +335,22 @@ const image = heroImage
 		<main id="main-content" tabindex="-1">
 			<article>
 				<div class="hero-image">
-					{heroImage && (typeof heroImage === 'string' ? <img src={heroImage} alt="" loading="lazy" /> : <Image width={768} height={432} src={heroImage} alt="" />)}
+					{heroImage &&
+						(typeof heroImage === 'string' ? (
+							<img src={heroImage} alt="" loading="lazy" />
+						) : (
+							<Image width={768} height={432} src={heroImage} alt="" />
+						))}
 				</div>
-				<div class:list={["prose", { "prose-formal": readingMode === "formal" }]} >
+				<div class:list={['prose', { 'prose-formal': readingMode === 'formal' }]}>
 					<div class="title">
 						<div class="date">
 							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
+							{updatedDate && (
+								<div class="last-updated-on">
+									Last updated on <FormattedDate date={updatedDate} />
+								</div>
+							)}
 						</div>
 						{author && <div class="author-name">Por {author}</div>}
 						<h1>{title}</h1>
@@ -246,13 +360,41 @@ const image = heroImage
 
 					<div class="share-wrapper">
 						<button id="shareBtn" class="share-button" aria-label="Compartilhar link">
-							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="18"
+								height="18"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+								<polyline points="16 6 12 2 8 6" />
+								<line x1="12" y1="2" x2="12" y2="15" />
+							</svg>
 							<span id="shareLabel">Compartilhar</span>
 						</button>
 					</div>
 
 					<div class="pix-card">
-						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<circle cx="12" cy="12" r="10" />
+							<path d="M8 12h8" />
+							<path d="M12 8v8" />
+						</svg>
 						<div>
 							<div class="pix-label">PIX</div>
 							<div class="pix-key">jeielmiranda@duck.com</div>
