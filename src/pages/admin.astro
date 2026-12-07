@@ -190,7 +190,10 @@ import { SITE_TITLE } from '../consts';
 			</section>
 		</main>
 
-		<style>
+		<style is:global>
+			[hidden] {
+				display: none !important;
+			}
 			body {
 				background: rgb(var(--black), 0.03);
 			}
@@ -199,8 +202,10 @@ import { SITE_TITLE } from '../consts';
 				top: 0;
 				z-index: 20;
 				display: flex;
+				flex-wrap: wrap;
 				align-items: center;
 				justify-content: space-between;
+				gap: 0.75rem;
 				width: min(820px, calc(100% - 2rem));
 				margin: 0 auto;
 				padding: 1rem 0;
@@ -374,11 +379,25 @@ import { SITE_TITLE } from '../consts';
 			li .info h2 {
 				font-size: 1.05rem;
 				margin: 0 0 0.2rem;
+				overflow-wrap: break-word;
 			}
 			li .meta {
 				font-size: 0.85rem;
 				color: rgb(var(--gray));
 				margin: 0;
+			}
+			.info {
+				flex: 1;
+				min-width: 0;
+			}
+			.acoes-post {
+				display: flex;
+				gap: 0.5rem;
+				align-items: center;
+				flex-shrink: 0;
+			}
+			.acoes-post a {
+				text-decoration: none;
 			}
 			@media (max-width: 600px) {
 				.linha {
@@ -615,6 +634,10 @@ import { SITE_TITLE } from '../consts';
 				.acoes button {
 					width: 100%;
 				}
+				li {
+					flex-direction: column;
+					align-items: flex-start;
+				}
 			}
 			.rotulo-linha {
 				display: flex;
@@ -667,18 +690,12 @@ import { SITE_TITLE } from '../consts';
 				flex-wrap: wrap;
 				align-items: center;
 				gap: 0.75rem;
-				border-radius: 16px;
-				padding: 0.8rem 1rem;
+				padding: 0.25rem 0;
 				margin-bottom: 0.5rem;
-				background: #1e3a5f;
-				border: 1px solid #60a5fa;
-				color: #f8fafc;
+				background: transparent;
+				border: none;
+				color: inherit;
 				font-size: 0.9rem;
-			}
-			body[data-theme='light'] .banner-rascunho {
-				background: #dbeafe;
-				border-color: #93c5fd;
-				color: #172033;
 			}
 			.artigo-preview h1 {
 				font-size: 1.8rem;
@@ -963,12 +980,21 @@ import { SITE_TITLE } from '../consts';
 					meta.className = 'meta';
 					meta.textContent = `${formatarData(post.pubDate)} · Por ${post.author}`;
 					info.append(h2, meta);
+					const acoes = document.createElement('div');
+					acoes.className = 'acoes-post';
 					const btn = document.createElement('button');
 					btn.type = 'button';
 					btn.className = 'btn-secundario';
 					btn.textContent = 'Editar';
 					btn.addEventListener('click', () => void abrirEdicao(post.slug));
-					li.append(info, btn);
+					const link = document.createElement('a');
+					link.className = 'btn-secundario';
+					link.href = `/blog/${post.slug}/`;
+					link.target = '_blank';
+					link.rel = 'noopener';
+					link.textContent = 'Visitar';
+					acoes.append(btn, link);
+					li.append(info, acoes);
 					listaPosts.append(li);
 				}
 			}
