@@ -33,7 +33,8 @@ jobs:
         run: |
           test -x .husky/pre-commit
           test -x .husky/commit-msg
-          test "$(git config core.hooksPath)" = ".husky"
+          # Husky v9 aponta core.hooksPath para .husky/_ (shims), não .husky
+          test "$(git config core.hooksPath)" = ".husky/_"
           printf 'feat: validar configuracao do commitlint\n' | npx commitlint
 
       - name: Testes (Vitest)
