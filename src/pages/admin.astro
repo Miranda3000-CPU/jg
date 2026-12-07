@@ -66,7 +66,21 @@ import { SITE_TITLE } from '../consts';
 					<h1 id="editor-titulo">Novo post</h1>
 				</div>
 				<form id="form-post" class="cartao">
-					<label for="f-titulo">Título</label>
+					<div id="banner-rascunho" class="banner-rascunho" hidden>
+						<span id="banner-rascunho-texto"></span>
+						<button type="button" id="btn-restaurar-rascunho" class="btn-secundario">
+							Restaurar
+						</button>
+						<button type="button" id="btn-descartar-rascunho" class="btn-secundario">
+							Descartar
+						</button>
+					</div>
+					<div class="rotulo-linha">
+						<label for="f-titulo">Título</label>
+						<span class="contador" id="contador-titulo">
+							0 / 200
+						</span>
+					</div>
 					<input type="text" id="f-titulo" maxlength="200" required />
 
 					<label for="f-slug">Link do post</label>
@@ -75,7 +89,12 @@ import { SITE_TITLE } from '../consts';
 						O endereço será <code id="slug-exemplo">/blog/…/</code>
 					</p>
 
-					<label for="f-descricao">Resumo (aparece na lista e no Google)</label>
+					<div class="rotulo-linha">
+						<label for="f-descricao">Resumo (aparece na lista e no Google)</label>
+						<span class="contador" id="contador-descricao">
+							0 / 500
+						</span>
+					</div>
 					<textarea id="f-descricao" rows="2" maxlength="500" required></textarea>
 
 					<div class="linha">
@@ -93,47 +112,68 @@ import { SITE_TITLE } from '../consts';
 
 					<label for="f-imagem">Imagem de capa (URL, opcional)</label>
 					<input type="text" id="f-imagem" placeholder="/images/exemplo.svg ou https://…" />
+					<div id="capa-preview" class="capa-preview" hidden>
+						<img id="capa-preview-img" alt="Pré-visualização da imagem de capa" />
+						<p id="capa-preview-erro" class="erro" hidden>
+							Não foi possível carregar essa imagem.
+						</p>
+					</div>
 
 					<div class="barra">
 						<span class="rotulo">Conteúdo do artigo</span>
-						<label class="check">
-							<input type="checkbox" id="f-preview" /> Pré-visualizar
-						</label>
+						<div class="abas" role="tablist" aria-label="Modo de edição">
+							<button type="button" id="aba-escrever" class="aba ativa" role="tab" aria-selected="true">
+								Escrever
+							</button>
+							<button type="button" id="aba-preview" class="aba" role="tab" aria-selected="false">
+								Pré-visualizar
+							</button>
+						</div>
 					</div>
-					<div class="toolbar" role="toolbar" aria-label="Formatação do texto">
-						<button type="button" data-command="bold" aria-label="Negrito">
-							<strong>B</strong>
-						</button>
-						<button type="button" data-command="italic" aria-label="Itálico">
-							<em>I</em>
-						</button>
-						<button type="button" data-command="formatBlock" data-value="H2" aria-label="Subtítulo">
-							H2
-						</button>
-						<button type="button" data-command="formatBlock" data-value="H3" aria-label="Título menor">
-							H3
-						</button>
-						<button type="button" data-command="insertUnorderedList" aria-label="Lista">
-							☷ Lista
-						</button>
-						<button type="button" data-command="formatBlock" data-value="BLOCKQUOTE" aria-label="Citação">
-							❝ Citação
-						</button>
-						<button type="button" data-command="removeFormat" aria-label="Remover formatação">
-							Limpar
-						</button>
+					<div id="area-escrita">
+						<div class="toolbar" role="toolbar" aria-label="Formatação do texto">
+							<button type="button" data-command="bold" aria-label="Negrito">
+								<strong>B</strong>
+							</button>
+							<button type="button" data-command="italic" aria-label="Itálico">
+								<em>I</em>
+							</button>
+							<button type="button" data-command="formatBlock" data-value="H2" aria-label="Subtítulo">
+								H2
+							</button>
+							<button type="button" data-command="formatBlock" data-value="H3" aria-label="Título menor">
+								H3
+							</button>
+							<button type="button" data-command="insertUnorderedList" aria-label="Lista">
+								☷ Lista
+							</button>
+							<button type="button" data-command="formatBlock" data-value="BLOCKQUOTE" aria-label="Citação">
+								❝ Citação
+							</button>
+							<button type="button" data-command="removeFormat" aria-label="Remover formatação">
+								Limpar
+							</button>
+						</div>
+						<div
+							id="f-conteudo"
+							class="editor-visual"
+							contenteditable="true"
+							role="textbox"
+							aria-label="Conteúdo do artigo"
+							aria-multiline="true"
+							data-placeholder="Comece a escrever seu artigo aqui..."
+						></div>
+						<p class="ajuda">Use os botões de formatação. O rascunho é salvo automaticamente neste navegador.</p>
 					</div>
-					<div
-						id="f-conteudo"
-						class="editor-visual"
-						contenteditable="true"
-						role="textbox"
-						aria-label="Conteúdo do artigo"
-						aria-multiline="true"
-						data-placeholder="Comece a escrever seu artigo aqui..."
-					></div>
-					<p class="ajuda">Use os botões de formatação. O rascunho fica salvo neste navegador automaticamente.</p>
-					<div id="preview" class="preview" hidden></div>
+					<div id="preview" class="preview" hidden>
+						<article class="artigo-preview">
+							<img id="preview-capa" hidden alt="" />
+							<h1 id="preview-titulo"></h1>
+							<p id="preview-meta" class="meta"></p>
+							<p id="preview-descricao" class="descricao"></p>
+							<div id="preview-conteudo" class="conteudo"></div>
+						</article>
+					</div>
 
 					<p id="erro-editor" class="erro" hidden></p>
 					<div class="acoes">
@@ -144,6 +184,7 @@ import { SITE_TITLE } from '../consts';
 							Publicar artigo
 						</button>
 						<span id="status-editor" class="status"></span>
+						<span id="status-rascunho" class="status"></span>
 					</div>
 				</form>
 			</section>
@@ -154,12 +195,17 @@ import { SITE_TITLE } from '../consts';
 				background: rgb(var(--black), 0.03);
 			}
 			.topo {
+				position: sticky;
+				top: 0;
+				z-index: 20;
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
 				width: min(820px, calc(100% - 2rem));
 				margin: 0 auto;
-				padding: 1.25rem 0;
+				padding: 1rem 0;
+				background: inherit;
+				border-bottom: 1px solid var(--admin-border);
 			}
 			.marca {
 				font-weight: bold;
@@ -186,7 +232,7 @@ import { SITE_TITLE } from '../consts';
 			.cartao {
 				background: rgb(var(--white, 255 255 255));
 				border: 1px solid rgb(var(--gray-light));
-				border-radius: 14px;
+				border-radius: 20px;
 				padding: 1.5rem;
 				display: flex;
 				flex-direction: column;
@@ -204,7 +250,7 @@ import { SITE_TITLE } from '../consts';
 				font: inherit;
 				padding: 0.6rem 0.75rem;
 				border: 1px solid rgb(var(--gray-light));
-				border-radius: 10px;
+				border-radius: 14px;
 				background: rgb(var(--black), 0.03);
 				color: rgb(var(--black));
 				width: 100%;
@@ -241,7 +287,7 @@ import { SITE_TITLE } from '../consts';
 			.btn-secundario {
 				font: inherit;
 				border: none;
-				border-radius: 10px;
+				border-radius: 999px;
 				padding: 0.6rem 1.1rem;
 				cursor: pointer;
 				white-space: nowrap;
@@ -293,13 +339,13 @@ import { SITE_TITLE } from '../consts';
 			}
 			.preview {
 				border: 1px dashed rgb(var(--gray-light));
-				border-radius: 10px;
+				border-radius: 14px;
 				padding: 1rem;
 				line-height: 1.6;
 			}
 			.preview :global(img) {
 				max-width: 100%;
-				border-radius: 10px;
+				border-radius: 14px;
 			}
 			.acoes {
 				display: flex;
@@ -321,7 +367,7 @@ import { SITE_TITLE } from '../consts';
 				justify-content: space-between;
 				gap: 1rem;
 				border: 1px solid rgb(var(--gray-light));
-				border-radius: 12px;
+				border-radius: 16px;
 				padding: 0.9rem 1rem;
 				background: rgb(var(--black), 0.02);
 			}
@@ -435,7 +481,7 @@ import { SITE_TITLE } from '../consts';
 				color: #fecaca;
 				background: #451a1a;
 				border: 1px solid #b91c1c;
-				border-radius: 8px;
+				border-radius: 12px;
 				padding: 0.65rem 0.8rem;
 			}
 			.toolbar {
@@ -446,14 +492,14 @@ import { SITE_TITLE } from '../consts';
 				background: #0d1a2e;
 				border: 1px solid #526987;
 				border-bottom: 0;
-				border-radius: 10px 10px 0 0;
+				border-radius: 16px 16px 0 0;
 			}
 			.toolbar button {
 				min-width: 42px;
 				min-height: 38px;
 				padding: 0.35rem 0.65rem;
 				border: 1px solid #526987;
-				border-radius: 7px;
+				border-radius: 10px;
 				background: #1c2e49;
 				color: #f8fafc;
 				cursor: pointer;
@@ -463,7 +509,7 @@ import { SITE_TITLE } from '../consts';
 				border-color: #93c5fd;
 			}
 			#f-conteudo {
-				border-radius: 0 0 10px 10px;
+				border-radius: 0 0 16px 16px;
 			}
 			.editor-visual {
 				min-height: 280px;
@@ -471,7 +517,7 @@ import { SITE_TITLE } from '../consts';
 				overflow: auto;
 				padding: 1rem 1.1rem;
 				border: 1px solid #526987;
-				border-radius: 0 0 10px 10px;
+				border-radius: 0 0 16px 16px;
 				background: var(--admin-input);
 				color: #f8fafc;
 				line-height: 1.75;
@@ -570,6 +616,106 @@ import { SITE_TITLE } from '../consts';
 					width: 100%;
 				}
 			}
+			.rotulo-linha {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 1rem;
+				margin-top: 0.5rem;
+			}
+			.rotulo-linha label {
+				margin-top: 0;
+			}
+			.contador {
+				font-size: 0.8rem;
+				color: rgb(var(--gray));
+				white-space: nowrap;
+			}
+			.capa-preview {
+				margin-top: 0.5rem;
+			}
+			.capa-preview img {
+				display: block;
+				max-width: 100%;
+				max-height: 220px;
+				border-radius: 14px;
+			}
+			.abas {
+				display: flex;
+				gap: 4px;
+				padding: 4px;
+				border-radius: 999px;
+				background: rgb(var(--black), 0.06);
+			}
+			.aba {
+				border: none;
+				background: transparent;
+				color: inherit;
+				font: inherit;
+				font-size: 0.9rem;
+				padding: 0.45rem 1rem;
+				border-radius: 999px;
+				cursor: pointer;
+			}
+			.aba.ativa {
+				background: #2563eb;
+				color: #fff;
+				font-weight: 650;
+			}
+			.banner-rascunho {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.75rem;
+				border-radius: 16px;
+				padding: 0.8rem 1rem;
+				margin-bottom: 0.5rem;
+				background: #1e3a5f;
+				border: 1px solid #60a5fa;
+				color: #f8fafc;
+				font-size: 0.9rem;
+			}
+			body[data-theme='light'] .banner-rascunho {
+				background: #dbeafe;
+				border-color: #93c5fd;
+				color: #172033;
+			}
+			.artigo-preview h1 {
+				font-size: 1.8rem;
+				line-height: 1.25;
+				margin: 0.5rem 0;
+			}
+			.artigo-preview .meta {
+				font-size: 0.9rem;
+				color: rgb(var(--gray));
+			}
+			.artigo-preview .descricao {
+				font-size: 1.05rem;
+				line-height: 1.6;
+				color: rgb(var(--gray));
+			}
+			.artigo-preview .conteudo {
+				line-height: 1.75;
+			}
+			.artigo-preview .conteudo img {
+				max-width: 100%;
+				border-radius: 14px;
+			}
+			.artigo-preview .conteudo h2,
+			.artigo-preview .conteudo h3 {
+				margin: 0.8em 0 0.4em;
+			}
+			.artigo-preview .conteudo blockquote {
+				border-left: 3px solid #60a5fa;
+				padding-left: 1rem;
+				color: rgb(var(--gray));
+			}
+			#preview-capa {
+				width: 100%;
+				max-height: 320px;
+				object-fit: cover;
+				border-radius: 16px;
+			}
 		</style>
 
 		<script>
@@ -605,8 +751,23 @@ import { SITE_TITLE } from '../consts';
 			const usuarioInput = $<HTMLInputElement>('usuario');
 			let currentUser = { username: '', name: '' };
 			const fConteudo = $<HTMLDivElement>('f-conteudo');
-			const fPreview = $<HTMLInputElement>('f-preview');
 			const previewBox = $('preview');
+			const areaEscrita = $('area-escrita');
+			const abaEscrever = $<HTMLButtonElement>('aba-escrever');
+			const abaPreview = $<HTMLButtonElement>('aba-preview');
+			const previewTitulo = $('preview-titulo');
+			const previewMeta = $('preview-meta');
+			const previewDescricao = $('preview-descricao');
+			const previewConteudo = $('preview-conteudo');
+			const previewCapa = $<HTMLImageElement>('preview-capa');
+			const contadorTitulo = $('contador-titulo');
+			const contadorDescricao = $('contador-descricao');
+			const capaPreview = $('capa-preview');
+			const capaPreviewImg = $<HTMLImageElement>('capa-preview-img');
+			const capaPreviewErro = $('capa-preview-erro');
+			const bannerRascunho = $('banner-rascunho');
+			const bannerRascunhoTexto = $('banner-rascunho-texto');
+			const statusRascunho = $('status-rascunho');
 			const erroEditor = $('erro-editor');
 			const statusEditor = $('status-editor');
 			const btnPublicar = $<HTMLButtonElement>('btn-publicar');
@@ -614,6 +775,9 @@ import { SITE_TITLE } from '../consts';
 
 			let isNew = true;
 			let slugTouched = false;
+			let editingSlug = '';
+			let autosaveTimer: number | undefined;
+			let rascunhoSujo = false;
 
 			function show(...els: HTMLElement[]): void {
 				for (const el of [telaLogin, telaDashboard, telaEditor]) el.hidden = true;
@@ -685,6 +849,48 @@ import { SITE_TITLE } from '../consts';
 				const d = new Date();
 				const pad = (n: number) => String(n).padStart(2, '0');
 				return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+			}
+
+			function atualizarContadores(): void {
+				contadorTitulo.textContent = `${fTitulo.value.length} / 200`;
+				contadorDescricao.textContent = `${fDescricao.value.length} / 500`;
+			}
+
+			function atualizarCapaPreview(): void {
+				const url = fImagem.value.trim();
+				capaPreviewErro.hidden = true;
+				if (!url) {
+					capaPreview.hidden = true;
+					return;
+				}
+				capaPreviewImg.style.display = '';
+				capaPreviewImg.src = url;
+				capaPreview.hidden = false;
+			}
+
+			function renderizarPreview(): void {
+				previewTitulo.textContent = fTitulo.value.trim() || 'Sem título';
+				previewMeta.textContent = `${formatarData(fData.value)} · Por ${currentUser.name || 'Conta conectada'}`;
+				previewDescricao.textContent = fDescricao.value.trim();
+				const capa = fImagem.value.trim();
+				if (capa) {
+					previewCapa.src = capa;
+					previewCapa.hidden = false;
+				} else {
+					previewCapa.hidden = true;
+				}
+				previewConteudo.innerHTML = fConteudo.innerHTML;
+			}
+
+			function mostrarAba(aba: 'escrever' | 'preview'): void {
+				const ehPreview = aba === 'preview';
+				areaEscrita.hidden = ehPreview;
+				previewBox.hidden = !ehPreview;
+				abaEscrever.classList.toggle('ativa', !ehPreview);
+				abaPreview.classList.toggle('ativa', ehPreview);
+				abaEscrever.setAttribute('aria-selected', String(!ehPreview));
+				abaPreview.setAttribute('aria-selected', String(ehPreview));
+				if (ehPreview) renderizarPreview();
 			}
 
 			function formatarData(iso: string): string {
@@ -778,6 +984,7 @@ import { SITE_TITLE } from '../consts';
 			function abrirNovo(): void {
 				isNew = true;
 				slugTouched = false;
+				editingSlug = '';
 				editorTitulo.textContent = 'Novo post';
 				fTitulo.value = '';
 				fSlug.value = '';
@@ -791,7 +998,10 @@ import { SITE_TITLE } from '../consts';
 				statusEditor.innerHTML = '';
 				btnPublicar.textContent = 'Publicar';
 				show(telaEditor);
-				restaurarRascunho();
+				mostrarAba('escrever');
+				mostrarBannerRascunho();
+				atualizarContadores();
+				atualizarCapaPreview();
 				fTitulo.focus();
 			}
 
@@ -817,6 +1027,7 @@ import { SITE_TITLE } from '../consts';
 				autorAtual.textContent = currentUser.name || post.author;
 				isNew = false;
 				slugTouched = true;
+				editingSlug = slug;
 				editorTitulo.textContent = 'Editar post';
 				fTitulo.value = post.title;
 				fSlug.value = post.slug;
@@ -828,8 +1039,10 @@ import { SITE_TITLE } from '../consts';
 				slugExemplo.textContent = `/blog/${post.slug}/`;
 				statusEditor.textContent = '';
 				btnPublicar.textContent = 'Salvar alterações';
-				previewBox.hidden = !fPreview.checked;
-				if (fPreview.checked) previewBox.innerHTML = marked.parse(htmlToMarkdown(fConteudo.innerHTML)) as string;
+				mostrarAba('escrever');
+				mostrarBannerRascunho();
+				atualizarContadores();
+				atualizarCapaPreview();
 				show(telaEditor);
 			}
 
@@ -871,16 +1084,20 @@ import { SITE_TITLE } from '../consts';
 				slugExemplo.textContent = `/blog/${fSlug.value || '…'}/`;
 			});
 
-			fPreview.addEventListener('change', () => {
-				if (fPreview.checked) {
-					previewBox.innerHTML = marked.parse(htmlToMarkdown(fConteudo.innerHTML)) as string;
-					previewBox.hidden = false;
-				} else {
-					previewBox.hidden = true;
-				}
-			});
+			abaEscrever.addEventListener('click', () => mostrarAba('escrever'));
+			abaPreview.addEventListener('click', () => mostrarAba('preview'));
 			fConteudo.addEventListener('input', () => {
-				if (fPreview.checked) previewBox.innerHTML = marked.parse(htmlToMarkdown(fConteudo.innerHTML)) as string;
+				if (!previewBox.hidden) renderizarPreview();
+			});
+			fTitulo.addEventListener('input', atualizarContadores);
+			fDescricao.addEventListener('input', atualizarContadores);
+			fImagem.addEventListener('input', atualizarCapaPreview);
+			capaPreviewImg.addEventListener('load', () => {
+				capaPreviewErro.hidden = true;
+			});
+			capaPreviewImg.addEventListener('error', () => {
+				capaPreviewImg.style.display = 'none';
+				capaPreviewErro.hidden = false;
 			});
 
 			formPost.addEventListener('submit', async (event) => {
@@ -928,15 +1145,28 @@ import { SITE_TITLE } from '../consts';
 				link.rel = 'noopener';
 				link.textContent = 'Ver post';
 				localStorage.removeItem(draftKey());
+				editingSlug = fSlug.value;
+				bannerRascunho.hidden = true;
+				statusRascunho.textContent = '';
 				statusEditor.textContent = 'Publicado! O site se atualiza em aproximadamente 1 minuto. ';
 				statusEditor.append(link);
 			});
 
-			function draftKey(): string {
-				return `jg-cms-draft-${currentUser.username || 'guest'}`;
+			interface Rascunho {
+				title?: string;
+				slug?: string;
+				description?: string;
+				pubDate?: string;
+				heroImage?: string;
+				content?: string;
+				savedAt?: string;
 			}
-			function salvarRascunho(): void {
-				const draft = {
+
+			function draftKey(): string {
+				return `jg-cms-draft-${currentUser.username || 'guest'}:${isNew ? 'novo' : editingSlug || 'novo'}`;
+			}
+			function coletarRascunho(): Rascunho {
+				return {
 					title: fTitulo.value,
 					slug: fSlug.value,
 					description: fDescricao.value,
@@ -945,57 +1175,91 @@ import { SITE_TITLE } from '../consts';
 					content: fConteudo.innerHTML,
 					savedAt: new Date().toISOString(),
 				};
-				localStorage.setItem(draftKey(), JSON.stringify(draft));
-				statusEditor.textContent = 'Rascunho salvo neste navegador.';
 			}
-			function restaurarRascunho(): void {
-				const raw = localStorage.getItem(draftKey());
-				if (!raw || !isNew) return;
+			function lerRascunho(): Rascunho | null {
 				try {
-					const draft = JSON.parse(raw) as {
-						title?: string;
-						slug?: string;
-						description?: string;
-						pubDate?: string;
-						heroImage?: string;
-						content?: string;
-					};
-					if (!draft.title && !draft.content) return;
-					if (confirm('Encontramos um rascunho salvo neste navegador. Deseja restaurá-lo?')) {
-						fTitulo.value = draft.title ?? '';
-						fSlug.value = draft.slug ?? '';
-						fDescricao.value = draft.description ?? '';
-						fData.value = draft.pubDate || hojeISO();
-						fImagem.value = draft.heroImage ?? '';
-						fConteudo.innerHTML = draft.content ?? '';
-						slugTouched = Boolean(draft.slug);
-						slugExemplo.textContent = `/blog/${fSlug.value || '…'}/`;
-					}
+					const raw = localStorage.getItem(draftKey());
+					if (!raw) return null;
+					return JSON.parse(raw) as Rascunho;
 				} catch {
 					localStorage.removeItem(draftKey());
+					return null;
 				}
 			}
-			btnSalvarRascunho.addEventListener('click', salvarRascunho);
+			function salvarRascunhoLocal(mostrarStatus = true): void {
+				try {
+					localStorage.setItem(draftKey(), JSON.stringify(coletarRascunho()));
+					rascunhoSujo = false;
+					if (mostrarStatus) {
+						statusRascunho.textContent = `Rascunho salvo neste navegador às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`;
+					}
+				} catch {
+					statusRascunho.textContent = 'Não foi possível salvar o rascunho neste navegador.';
+				}
+			}
+			function agendarAutosave(): void {
+				rascunhoSujo = true;
+				window.clearTimeout(autosaveTimer);
+				autosaveTimer = window.setTimeout(() => salvarRascunhoLocal(), 400);
+			}
+			function rascunhoDiferente(draft: Rascunho): boolean {
+				return (
+					(draft.title ?? '') !== fTitulo.value ||
+					(draft.description ?? '') !== fDescricao.value ||
+					(draft.content ?? '') !== fConteudo.innerHTML ||
+					(draft.heroImage ?? '') !== fImagem.value
+				);
+			}
+			function mostrarBannerRascunho(): void {
+				const draft = lerRascunho();
+				bannerRascunho.hidden = true;
+				if (!draft || (!draft.title && !draft.content)) return;
+				if (!rascunhoDiferente(draft)) return;
+				const quando = draft.savedAt
+					? new Date(draft.savedAt).toLocaleString('pt-BR', {
+							day: '2-digit',
+							month: '2-digit',
+							hour: '2-digit',
+							minute: '2-digit',
+						})
+					: 'horário desconhecido';
+				bannerRascunhoTexto.textContent = `Encontramos um rascunho salvo neste navegador (${quando}).`;
+				bannerRascunho.hidden = false;
+			}
+			function aplicarRascunho(draft: Rascunho): void {
+				fTitulo.value = draft.title ?? '';
+				fSlug.value = draft.slug ?? '';
+				fDescricao.value = draft.description ?? '';
+				fData.value = draft.pubDate || hojeISO();
+				fImagem.value = draft.heroImage ?? '';
+				fConteudo.innerHTML = draft.content ?? '';
+				slugTouched = Boolean(draft.slug);
+				slugExemplo.textContent = `/blog/${fSlug.value || '…'}/`;
+				atualizarContadores();
+				atualizarCapaPreview();
+				renderizarPreview();
+			}
+			btnSalvarRascunho.addEventListener('click', () => salvarRascunhoLocal());
+			$('btn-restaurar-rascunho').addEventListener('click', () => {
+				const draft = lerRascunho();
+				if (draft) aplicarRascunho(draft);
+				bannerRascunho.hidden = true;
+			});
+			$('btn-descartar-rascunho').addEventListener('click', () => {
+				localStorage.removeItem(draftKey());
+				bannerRascunho.hidden = true;
+				statusRascunho.textContent = 'Rascunho descartado.';
+			});
 			for (const field of [fTitulo, fSlug, fDescricao, fData, fImagem, fConteudo])
 				field.addEventListener('input', () => {
 					if (telaEditor.hidden) return;
-					try {
-						localStorage.setItem(
-							draftKey(),
-							JSON.stringify({
-								title: fTitulo.value,
-								slug: fSlug.value,
-								description: fDescricao.value,
-								pubDate: fData.value,
-								heroImage: fImagem.value,
-								content: fConteudo.innerHTML,
-								savedAt: new Date().toISOString(),
-							}),
-						);
-					} catch {
-						/* Rascunho não salvo; segue sem persistência local. */
-					}
+					agendarAutosave();
 				});
+			window.addEventListener('beforeunload', (event) => {
+				if (!rascunhoSujo || telaEditor.hidden) return;
+				event.preventDefault();
+				event.returnValue = '';
+			});
 			for (const button of document.querySelectorAll<HTMLButtonElement>('.toolbar button')) {
 				button.addEventListener('click', () => {
 					const command = button.dataset.command;
