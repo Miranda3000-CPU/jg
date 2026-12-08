@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import InfrastructureNotice from '../components/InfrastructureNotice.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 interface Props {
 	title?: string;
@@ -17,6 +18,7 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
 	</head>
 	<body>
 		<Header />
+		<InfrastructureNotice />
 		<main id="main-content">
 			<slot />
 		</main>

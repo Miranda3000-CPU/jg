@@ -112,6 +112,17 @@ Exemplo de `CMS_USERS_JSON` (substitua por senhas fortes e exclusivas, com pelo 
 
 O autor do artigo é o usuário autenticado no servidor, não um campo editável do formulário. O editor tem formatação visual (negrito, itálico, títulos, listas e citações), pré-visualização e rascunhos salvos localmente no navegador — o rascunho só vai ao GitHub na publicação.
 
+## Aviso de instabilidade da infraestrutura PRODEPA
+
+O site possui um aviso institucional em formato de janela modal para comunicar períodos de instabilidade em serviços hospedados na infraestrutura da PRODEPA. O aviso é exibido globalmente quando habilitado e pode ser dispensado pelo visitante; a dispensa permanece válida durante a sessão da aba.
+
+A exibição é controlada pela variável de ambiente de build `PUBLIC_PRODEPA_NOTICE_ACTIVE`:
+
+- `true`: habilita o aviso.
+- `false` ou variável ausente: mantém o aviso desabilitado.
+
+Configure a variável no ambiente de produção (por exemplo, na Vercel) e gere uma nova implantação para publicar a alteração. Após a normalização dos serviços, defina o valor como `false` e faça nova implantação. A sinalização é operacional/manual: o site não consulta automaticamente a disponibilidade da infraestrutura da PRODEPA.
+
 ## Qualidade e CI
 
 - **Prettier 3** (`prettier.config.mjs`, plugin Astro) — `npm run format:check`

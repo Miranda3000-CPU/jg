@@ -1,0 +1,187 @@
+---
+const noticeEnabled = import.meta.env.PUBLIC_PRODEPA_NOTICE_ACTIVE === 'true';
+---
+
+{noticeEnabled && (
+	<dialog
+		class="infrastructure-notice"
+		aria-labelledby="infrastructure-notice-title"
+		aria-describedby="infrastructure-notice-description"
+	>
+		<div class="notice-content">
+			<div class="notice-icon" aria-hidden="true">
+				i
+			</div>
+			<div class="notice-copy">
+				<p class="notice-eyebrow">Comunicado de infraestrutura</p>
+				<h2 id="infrastructure-notice-title">Aviso sobre a disponibilidade de serviços</h2>
+				<p id="infrastructure-notice-description">
+					Alguns serviços digitais utilizados pelo Corpo de Bombeiros Militar do Pará podem apresentar instabilidade em
+					razão de ocorrências na infraestrutura de hospedagem mantida pela PRODEPA.
+				</p>
+				<p>
+					Por se tratar de infraestrutura externa à administração direta do CBMPA, a normalização desses serviços
+					depende das providências técnicas da entidade responsável. A equipe de Tecnologia da Informação e Comunicação
+					do CBMPA acompanha os reflexos e atua dentro de suas atribuições.
+				</p>
+				<p class="notice-footer">Esta comunicação tem caráter informativo. Agradecemos a compreensão.</p>
+				<button type="button" class="notice-dismiss">
+					Entendi
+				</button>
+			</div>
+		</div>
+	</dialog>
+)}
+
+{noticeEnabled && <script>
+	const dialog = document.querySelector<HTMLDialogElement>('.infrastructure-notice');
+	const dismissButton = dialog?.querySelector<HTMLButtonElement>('.notice-dismiss');
+	const storageKey = 'jg-prodepa-notice-dismissed';
+
+	if (dialog && !sessionStorage.getItem(storageKey)) {
+		dialog.showModal();
+	}
+
+	const dismissNotice = () => {
+		sessionStorage.setItem(storageKey, 'true');
+		dialog?.close();
+	};
+
+	dismissButton?.addEventListener('click', dismissNotice);
+	dialog?.addEventListener('cancel', () => {
+		sessionStorage.setItem(storageKey, 'true');
+	});
+</script>}
+
+<style>
+	.infrastructure-notice {
+		position: fixed;
+		inset: 0;
+		width: min(min(92vw, 34rem), calc(100% - 2rem));
+		max-width: 34rem;
+		max-height: min(85vh, 42rem);
+		margin: auto;
+		padding: 0;
+		border: 1px solid #52627a;
+		border-radius: 16px;
+		background: #111e33;
+		color: #e8eef7;
+		box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+		font-family: inherit;
+	}
+
+	.infrastructure-notice::backdrop {
+		background: rgb(3 8 18 / 72%);
+		backdrop-filter: blur(3px);
+	}
+
+	.notice-content {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 1rem;
+		padding: clamp(1.25rem, 4vw, 2rem);
+	}
+
+	.notice-icon {
+		display: grid;
+		width: 2rem;
+		height: 2rem;
+		place-items: center;
+		border: 1px solid #7890ad;
+		border-radius: 50%;
+		color: #d7e3f2;
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.notice-copy {
+		min-width: 0;
+	}
+
+	.notice-eyebrow {
+		margin: 0 0 0.45rem;
+		color: #b8c7da;
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.notice-copy h2 {
+		margin: 0 0 1rem;
+		color: #f8fafc;
+		font-size: clamp(1.25rem, 4vw, 1.55rem);
+		line-height: 1.25;
+	}
+
+	.notice-copy p {
+		margin: 0 0 0.9rem;
+		color: #d4deeb;
+		font-size: 0.96rem;
+		line-height: 1.6;
+	}
+
+	.notice-copy .notice-footer {
+		color: #b8c7da;
+		font-size: 0.88rem;
+	}
+
+	.notice-dismiss {
+		min-height: 44px;
+		margin-top: 0.5rem;
+		padding: 0.65rem 1.2rem;
+		border: 1px solid #8da4c2;
+		border-radius: 8px;
+		background: #e7edf5;
+		color: #142238;
+		font: inherit;
+		font-size: 0.95rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.notice-dismiss:hover {
+		background: #fff;
+	}
+
+	.notice-dismiss:focus-visible {
+		outline: 3px solid #93c5fd;
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 480px) {
+		.notice-content {
+			gap: 0.75rem;
+			padding: 1.15rem;
+		}
+
+		.notice-icon {
+			width: 1.7rem;
+			height: 1.7rem;
+		}
+	}
+
+	:global(:root[data-theme='light']) .infrastructure-notice {
+		border-color: #cbd5e1;
+		background: #fff;
+		color: #1e293b;
+	}
+
+	:global(:root[data-theme='light']) .notice-icon {
+		border-color: #64748b;
+		color: #334155;
+	}
+
+	:global(:root[data-theme='light']) .notice-eyebrow,
+	:global(:root[data-theme='light']) .notice-copy .notice-footer {
+		color: #475569;
+	}
+
+	:global(:root[data-theme='light']) .notice-copy h2 {
+		color: #0f172a;
+	}
+
+	:global(:root[data-theme='light']) .notice-copy p {
+		color: #334155;
+	}
+</style>
