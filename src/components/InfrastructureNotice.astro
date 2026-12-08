@@ -9,46 +9,49 @@ const noticeEnabled = import.meta.env.PUBLIC_PRODEPA_NOTICE_ACTIVE === 'true';
 		aria-describedby="infrastructure-notice-description"
 	>
 		<div class="notice-content">
-			<div class="notice-icon" aria-hidden="true">i</div>
+			<div class="notice-icon" aria-hidden="true">
+				i
+			</div>
 			<div class="notice-copy">
 				<p class="notice-eyebrow">Comunicado de infraestrutura</p>
 				<h2 id="infrastructure-notice-title">Aviso sobre a disponibilidade de serviços</h2>
 				<p id="infrastructure-notice-description">
-					Alguns serviços digitais utilizados pelo Corpo de Bombeiros Militar do Pará podem apresentar instabilidade em razão de ocorrências na infraestrutura de hospedagem mantida pela PRODEPA.
+					Alguns serviços digitais utilizados pelo Corpo de Bombeiros Militar do Pará podem apresentar instabilidade em
+				 razão de ocorrências na infraestrutura de hospedagem mantida pela PRODEPA.
 				</p>
 				<p>
-					Por se tratar de infraestrutura externa à administração direta do CBMPA, a normalização desses serviços depende das providências técnicas da entidade responsável. A equipe de Tecnologia da Informação e Comunicação do CBMPA acompanha os reflexos e atua dentro de suas atribuições.
+					Por se tratar de infraestrutura externa à administração direta do CBMPA, a normalização desses serviços
+					depende das providências técnicas da entidade responsável. A equipe de Tecnologia da Informação e Comunicação
+					do CBMPA acompanha os reflexos e atua dentro de suas atribuições.
 				</p>
-				<p class="notice-footer">
-					Esta comunicação tem caráter informativo. Agradecemos a compreensão.
-				</p>
-				<button type="button" class="notice-dismiss">Entendi</button>
+				<p class="notice-footer">Esta comunicação tem caráter informativo. Agradecemos a compreensão.</p>
+				<button type="button" class="notice-dismiss">
+					Entendi
+				</button>
 			</div>
 		</div>
 	</dialog>
 )}
 
-{noticeEnabled && (
-	<script>
-		const dialog = document.querySelector<HTMLDialogElement>('.infrastructure-notice');
-		const dismissButton = dialog?.querySelector<HTMLButtonElement>('.notice-dismiss');
-		const storageKey = 'jg-prodepa-notice-dismissed';
+{noticeEnabled && <script>
+	const dialog = document.querySelector<HTMLDialogElement>('.infrastructure-notice');
+	const dismissButton = dialog?.querySelector<HTMLButtonElement>('.notice-dismiss');
+	const storageKey = 'jg-prodepa-notice-dismissed';
 
-		if (dialog && !sessionStorage.getItem(storageKey)) {
-			dialog.showModal();
-		}
+	if (dialog && !sessionStorage.getItem(storageKey)) {
+		dialog.showModal();
+	}
 
-		const dismissNotice = () => {
-			sessionStorage.setItem(storageKey, 'true');
-			dialog?.close();
-		};
+	const dismissNotice = () => {
+		sessionStorage.setItem(storageKey, 'true');
+		dialog?.close();
+	};
 
-		dismissButton?.addEventListener('click', dismissNotice);
-		dialog?.addEventListener('cancel', () => {
-			sessionStorage.setItem(storageKey, 'true');
-		});
-	</script>
-)}
+	dismissButton?.addEventListener('click', dismissNotice);
+	dialog?.addEventListener('cancel', () => {
+		sessionStorage.setItem(storageKey, 'true');
+	});
+</script>}
 
 <style>
 	.infrastructure-notice {
