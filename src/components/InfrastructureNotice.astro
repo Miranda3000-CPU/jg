@@ -3,7 +3,11 @@ const noticeEnabled = import.meta.env.PUBLIC_PRODEPA_NOTICE_ACTIVE === 'true';
 ---
 
 {noticeEnabled && (
-	<dialog class="infrastructure-notice" aria-labelledby="infrastructure-notice-title" aria-describedby="infrastructure-notice-description">
+	<dialog
+		class="infrastructure-notice"
+		aria-labelledby="infrastructure-notice-title"
+		aria-describedby="infrastructure-notice-description"
+	>
 		<div class="notice-content">
 			<div class="notice-icon" aria-hidden="true">i</div>
 			<div class="notice-copy">
@@ -50,7 +54,7 @@ const noticeEnabled = import.meta.env.PUBLIC_PRODEPA_NOTICE_ACTIVE === 'true';
 	.infrastructure-notice {
 		position: fixed;
 		inset: 0;
-		width: min( min(92vw, 34rem), calc(100% - 2rem));
+		width: min(min(92vw, 34rem), calc(100% - 2rem));
 		max-width: 34rem;
 		max-height: min(85vh, 42rem);
 		margin: auto;
