@@ -2,6 +2,7 @@
 title: 'FortiClient VPN em containers: IKEv2/IPsec com WireGuard e proxy local'
 description: 'A evolução do FortiClient VPN Manager: autenticação FortiGate IKEv2/IPsec em um container, com acesso pelo computador inteiro via WireGuard ou por um perfil isolado do navegador.'
 pubDate: '2026-12-11'
+heroImage: '/images/forticlient-vpn-containers.jpg'
 author: 'Jeiel Miranda'
 ---
 
