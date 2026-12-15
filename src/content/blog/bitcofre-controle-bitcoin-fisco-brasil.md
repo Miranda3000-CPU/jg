@@ -2,6 +2,7 @@
 title: 'BitCofre: Bitcoin, estratégia de acumulação e organização fiscal em um só lugar'
 description: 'Conheça o BitCofre: um painel local-first para acompanhar patrimônio em Bitcoin, organizar aportes, conferir carteiras somente leitura e preparar informações para obrigações fiscais brasileiras.'
 pubDate: '2026-12-14'
+heroImage: 'https://raw.githubusercontent.com/Miranda3000-CPU/BitCofre/main/public/assets/demos/painel.png'
 author: 'Jeiel Miranda'
 ---
 
