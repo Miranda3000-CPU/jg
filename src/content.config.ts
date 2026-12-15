@@ -12,7 +12,7 @@ const blog = defineCollection({
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
-			heroImage: z.union([z.string().startsWith('/'), image()]).optional(),
+			heroImage: z.union([z.string().startsWith('/'), z.string().url(), image()]).optional(),
 			author: z
 				.enum(['Jeiel Miranda', 'Giovanna Miranda', 'Jeiel Miranda & Giovanna Miranda'])
 				.default('Jeiel Miranda'),
